@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 时母矩阵是 [1]，其中无正阶严格分离子式。0 与 n 都是允许的母矩阵索引。",
+      "clause": "ambient-pascal-matrix",
+      "conclusion": "任一原文母矩阵与其 Lean 参数 n 给出相同系数。对一组已容纳的索引，扩大 n 不改变选取的元素与行列式。目标对所有 n 的量化保留了全部有限情形。",
+      "definitions": "原式 Aᵤᵥ=binom(u,v)。Nat.choose 对应同一个自然数二项式系数，并在 v>u 时取零。目标通过求值函数取出母矩阵选定的项。",
+      "dependencies": "依赖自然数与非负整数的对应、有限矩阵索引及二项式定义。原帖关于未取幂矩阵全非负的背景陈述无需作为前提。",
+      "hypotheses": "Lean 的 alpha 和 beta 以自然数为值，逐项 ≤ n。两条件合起来对应 u,v∈{0,…,n}。母矩阵由二项式系数唯一确定。",
+      "nonvacuity": "n=1，k=1，行 1、列 0 给出子矩阵 [1]。",
+      "quantifiers": "对任意有限参数 n ∈ ℕ。母矩阵的行、列各遍历整数 0 到 n，维数均为 n+1。任何有限的合格索引元组都落在某个此类母矩阵中，可取 n=αₖ。",
+      "scope_and_credit": "VSP，第 5 版第 1 段的 Aᵢⱼ=binom(i,j) 及 0≤i,j≤n。英语冻结 README 第 5 行和管理对象中文题面均明确写出维数和零项约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时 Lean 的前提为假。k=1 时两组内部严格递增条件自动满足，仍须列 1 的索引严格小于行 1 的索引。",
+      "clause": "positive-minor-order-and-indexing",
+      "conclusion": "从原文元组定义 alpha(i)=α_{φ(i)}、beta(j)=β_{φ(j)}，将非负索引视为自然数。反过来取 α_t=alpha(ψ(t))、β_t=beta(ψ(t))，将自然数视为整数。两次变换逐项互逆，保留行、列的位置和全部取值。",
+      "definitions": "K={1,…,k} 是原文的位置集。φ:Fin k→K 定义为 φ(i)=i.val+1，因为 0≤i.val<k。ψ:K→Fin k 将 t 送至值为 t−1 的元素，因为 1≤t≤k。φ(ψ(t))=t，ψ(φ(i))=i，后者由 Fin 元素的自然数值相等得到。加一严格保序且反映严格序，故 φ 是保序双射。",
+      "dependencies": "依赖 Fin k 的值域 0,…,k−1、加一保序及非负整数与自然数的对应。与上下界、顺序和分离条款合用即得到完整合格域。",
+      "hypotheses": "原文从 α₁、β₁ 写到 αₖ、βₖ，并以 βₖ<α₁ 连接两组，语义要求正阶。冻结文明确 k 为正整数，Lean 对 k:ℕ 使用 0<k。",
+      "nonvacuity": "任意 k≥1 取 n=2k−1，令 β_t=t−1，α_t=k+t−1。两组各有 k 项，且 βₖ=k−1<k=α₁。",
+      "quantifiers": "每个正整数 k 以及长度均为 k 的两组索引。r 和 n 也全称量化，Lean 的参数次序不改变在相应前提下逐个取值的范围。",
+      "scope_and_credit": "VSP，第 5 版列举 i=α₁,…,αₖ 和 j=β₁,…,βₖ 的同一方形子矩阵。README 第 5 至 6 行明确正阶，中文题面为“任取正整数”。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时没有待比较的两个不同位置。k≥2 时任意相等的两行违反严格不等式。",
+      "clause": "row-order",
+      "conclusion": "行链恰等价于 Lean 行严格单调前提。重复行、逆序行均被排除。保序搬运使每一行留在它的原始元组位置。",
+      "definitions": "行位置 t 与 Fin k 位置 i 由 t=φ(i)=i.val+1 对应，行选择函数取 A 的第一下标。",
+      "dependencies": "依赖 φ 的严格保序及反映序、自然数与整数的相同严格序及传递性。",
+      "hypotheses": "原文行链为 α₁<⋯<αₖ。任意两处向前的比较可串接相邻不等式得到。Lean 假设蕴含这些相邻比较，因为 t 与 t+1 的逆像依次严格递增。",
+      "nonvacuity": "如 k=2、n=3、β=(0,1)、α=(2,3)，行链包含实际的比较 2<3。",
+      "quantifiers": "任意两个行位置 i,j∈Fin k，只要 i<j 即要求 alpha i<alpha j。",
+      "scope_and_credit": "VSP，第 5 版的 α₁<⋯<αₖ。两种题面的同一公式明确严格递增，中文假设栏也明说严格递增。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时列内顺序条件自动满足。列号 0 可以出现，由严格递增可知它若出现只能处于首位。",
+      "clause": "column-order",
+      "conclusion": "列链恰等价于 Lean 列严格单调前提。每列留在它的原始元组位置，因而后续对列置换的对照使用同一列位置顺序。",
+      "definitions": "列位置 t 与 Fin k 位置 j 由 t=φ(j)=j.val+1 对应，列选择函数取 A 的第二下标。",
+      "dependencies": "依赖 φ 的严格保序及反映序、自然数与整数的不等式对应及传递性。",
+      "hypotheses": "原文列链为 β₁<⋯<βₖ。由相邻不等式传递得到全部向前比较，由全部比较特取相邻位置得到原链。",
+      "nonvacuity": "如 k=2、n=3、β=(0,1)、α=(2,3)，列链包含实际的比较 0<1。",
+      "quantifiers": "任意两个列位置 i,j∈Fin k，只要 i<j 即要求 beta i<beta j。",
+      "scope_and_credit": "VSP，第 5 版的 β₁<⋯<βₖ。冻结中英文的索引链和假设栏语义一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "β₁=0 和 αₖ=n 都可取。严格分离同时推出 α₁≥1、βₖ≤n−1。链上共有 2k 个不同整数，故 n+1≥2k，条件已隐含此容量限制。",
+      "clause": "index-bounds",
+      "conclusion": "正向可把原文每个索引移入 ℕ 并取得两条 Lean 上界。反向由 beta 的非负性和 alpha 的上界得到 0≤β₁、αₖ≤n，与顺序、分离条款合成原文全链。显式的列上界是原文坐标域已有的条件。",
+      "definitions": "原帖母矩阵的坐标域为整数 0,…,n。Lean 的函数值属于 ℕ，天然满足非负下界。两条 ≤n 逐项给出上界。",
+      "dependencies": "依赖同一 n 上的自然数序、整数序、传递性及正阶下首末位置的存在。",
+      "hypotheses": "原文全链最左侧是 0≤β₁，最右侧是 αₖ≤n。借列内顺序、跨组严格分离和行内顺序可推出每个 α、β 都在 [0,n]。",
+      "nonvacuity": "n=2k−1 的构造 β_t=t−1、α_t=k+t−1 同时达到两端边界。对更大 n，该构造仍可用。",
+      "quantifiers": "每个行位置及每个列位置都位于闭区间 [0,n]。",
+      "scope_and_credit": "VSP，第 5 版的母矩阵坐标范围继承至索引段。两种冻结题面与 MathML 均保留 0、n 处的弱不等式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "βₖ+1=α₁ 允许，βₖ=α₁ 排除。k=1 时分离即 β₁<α₁。",
+      "clause": "strict-separation",
+      "conclusion": "Lean 的全对分离与原文单个首末条件互推。普通的逐位置比较 β_t<α_t 不能推出这个条件，例如 β=(0,2)、α=(1,3) 满足逐位置比较但违反 2<1。",
+      "definitions": "分离要求整个子矩阵的每个选取项都严格在母矩阵主对角线下。在各组分别递增时，这等价于最大列索引小于最小行索引。",
+      "dependencies": "依赖两个元组的严格递增、k>0 及传递性。中文“每个列索引都严格小于每个行索引”与英语 every column index strictly less than every row index 对应。",
+      "hypotheses": "原链给出 βₖ<α₁。任取 i,j，β_{φ(j)}≤βₖ<α₁≤α_{φ(i)}，得到 Lean 关系。反向因 k>0，取值分别为 0 和 k−1 的行与列位置，即得到 βₖ<α₁。",
+      "nonvacuity": "β_t=t−1、α_t=k+t−1 满足相邻组边界且使每一列严格早于每一行。",
+      "quantifiers": "对所有行位置 i 和列位置 j 独立要求 beta j<alpha i。",
+      "scope_and_credit": "VSP，第 5 版明确写出的跨组不等式 βₖ<α₁ 保留在冻结题面和 Lean 中。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 是严格排除的端点，(0,1] 属于早期 r>0 提问的指数域。无上界，例如任意大于一的实数均可代入。",
+      "clause": "real-exponents-greater-than-one",
+      "conclusion": "每个原文允许的 r 可直接作为 Lean 实指数，反向读取同一 r 即得到原文指数。整数与非整数的实指数均涵盖。",
+      "definitions": "Lean 固定指数变量类型为 ℝ，同一 r 出现在每个矩阵元的实指数幂位置。",
+      "dependencies": "依赖实数的顺序和实幂定义。选取项的底数都是正整数的实数像。",
+      "hypotheses": "英文 For every real r>1 和中文“对每个实数 r>1”都与 Lean 的 r:ℝ、1<r 对应。",
+      "nonvacuity": "r=2 与 r=3/2 都满足前提。n=1、k=1、行 1、列 0 可与两者分别组合。",
+      "quantifiers": "每个实数 r ∈ ℝ，条件为 1<r。任意合格元组都使用同一个 r 逐项取幂。",
+      "scope_and_credit": "VSP 在第 5 版新增的整句为 “Also, is this det nonzero for real $r>1$ ?”。MathML 在中英文都显示 r>1。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "β=0 时相关底数为 1，可直接取任意合格实幂。母矩阵中的上三角零项不在合格子矩阵内。",
+      "clause": "entrywise-real-binomial-power",
+      "conclusion": "逐项相等 M(i,j)=B_{φ(i),φ(j)}，由二项式的参数和实底数完全相同得到。取幂在每个元素上分别完成，得到原文 A^{∘r} 的选定子矩阵。",
+      "definitions": "令 B_{s,t}=(A_{α_s,β_t})^r=(binom(α_s,β_t))^r。Matrix.of 将元素求值函数视为 Fin k×Fin k 上的矩阵 M。自然数 Nat.choose (alpha i) (beta j) 转入 ℝ 之后用实指数 r 取幂。",
+      "dependencies": "依赖 Nat.choose 的组合意义、ℕ 到 ℝ 的标准强制转换、Mathlib 的实指数幂与 Matrix.of 的求值语义。",
+      "hypotheses": "对照时 alpha i=α_{φ(i)}、beta j=β_{φ(j)}，且两边取相同的 r。分离保证 β_{φ(j)}<α_{φ(i)}，因此每个二项式系数为正。",
+      "nonvacuity": "n=3、k=2、α=(2,3)、β=(0,1) 给出元素为 1、2^r、1、3^r 的两行，维数、选取方向、逐项实幂均可实际核对。",
+      "quantifiers": "对每个行位置 i 和列位置 j，按同一实数 r 取该矩阵元的实幂。",
+      "scope_and_credit": "VSP，第 5 版第一段定义 (A^{∘r})ᵢⱼ=binom(i,j)^r。冻结双语的逐项幂、行下标 α、列下标 β 和单项指数 r 保持这一公式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时公式只含恒等置换的一项。k=0 经 0<k 排除。结论允许行列式取任一非零符号。",
+      "clause": "determinant-nonvanishing",
+      "conclusion": "采用按行取列的 Leibniz 公式。对每个 i，M(i,σ(i))=B_{φ(i),π(φ(i))}。φ 对行位置双射，所以每个乘积与符号因子保持。σ↔π 对置换双射，所以求和保持，det M=det B。按列取行的同一公式可用互逆置换转为该形式，符号不变。因此两边的 ≠0 等价。由前述互逆的输入构造，原文正向答案给出 Lean 全称命题，反向同理。否定在两边都等价于存在一个合格元组使同一行列式为零。",
+      "definitions": "原矩阵 B 以 K={1,…,k} 同时编号行和列，Lean 矩阵 M 以 Fin k 编号。令 π=φ∘σ∘ψ，把 Fin k 上任一置换 σ 双射地送到 K 上的置换，逆映射为 ψ∘π∘φ。",
+      "dependencies": "依赖保序重编号、交换实数乘法、有限乘积及求和的换元、置换符号的逆序数奇偶性和 Leibniz 展开。适用性无须预先判定行列式的符号。",
+      "hypotheses": "φ 严格保序且反映序，故 a<b 且 σ(a)>σ(b) 当且仅当 φ(a)<φ(b) 且 π(φ(a))>π(φ(b))。逆序对逐个对应，置换符号相同。",
+      "nonvacuity": "n=k=1，α=(1)，β=(0)，r=3/2 时，唯一矩阵元为 1，行列式等于 1，此例满足所有前提。",
+      "quantifiers": "对每个同时满足前列条件的 (n,k,alpha,beta,r)，行列式非零。",
+      "scope_and_credit": "VSP，第 5 版新增的非零问题。在冻结中英文里，\\ne 0 都渲染为 ≠0。早期 r>0 的严格式 D>0 属于同帖前段的另一主张。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c04ae672a26e859f5583e491428e12bdfd2cd98de7011126acf7088c854b711",
+  "repository": "lean4human/L4H-20261215-065350-31BA-SeparatedPascalMinorsNonvanishing",
+  "reviewer_operation": "site-review-IkUT1IVp6YsEyIuy-VQBIkaA5PI01SyfgAGw9MShQFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 question.json 的正文等于 revisions.json 的第 5 版正文。第 5 版作者 VSP，日期 2026 年 9 月 30 日，GUID C4E2541E-69E8-4F2D-8137-0EEF65D96CA9。VSP 在 2026 年 9 月 28 日首发第 1 版。第 5 版与第 4 版正文的区别是以下新增句，出现在索引段之后、结尾求助之前。\nAlso, is this det nonzero for real $r>1$ ?\n其前紧接的索引段逐字为\nfor $i =\\alpha_1,\\ldots,\\alpha_k$, $j = \\beta_1, \\ldots, \\beta_k$, and $\\beta_1 < \\dots < \\beta_k < \\alpha_1 < \\dots < \\alpha_k$?\n第一段的母矩阵范围写作 $0 \\leq i,j \\leq n$。新增句中的 “this det” 承接由上一段索引指定的逐项实幂子矩阵行列式。第 5 版固定链接为 https://mathoverflow.net/revisions/C4E2541E-69E8-4F2D-8137-0EEF65D96CA9/view-source\n\n给定原文任一合格元组，把非负整数索引读作自然数，经保序双射 φ(i)=i.val+1 定义 alpha(i)=α_{φ(i)}、beta(i)=β_{φ(i)}。组内链直接给出 Lean 的全部向前比较。由 β 首项和 α 末项的上下界及链的传递性，alpha、beta 均逐项在 0,…,n。由 β_j≤βₖ<α₁≤α_i，得到 Lean 的全对分离。n、k、r 保持原值，k>0、r>1 都满足。反向给定满足 Lean 假设的参数，用 φ 的逆 ψ(t)（值为 t−1）得到 α_t=alpha(ψ(t))、β_t=beta(ψ(t))。取一切相邻位置得到两段严格链，取首行与末列得到 βₖ<α₁，非负类型和逐项上界补上 0≤β₁ 与 αₖ≤n。两个变换在每个参数和每个元组位置上均互逆。\n\n矩阵 M 和原文的一基索引矩阵 B 对每个 i,j 满足 M(i,j)=B_{φ(i),φ(j)}，因为选中的是同一对二项式参数，经自然数到实数的转换后用同一 r 作逐项幂。对每个 Fin k 的置换 σ，π=φ∘σ∘ψ 是原文位置集的置换。两边逆序对集通过 (i,j)↦(φ(i),φ(j)) 双射，故 sign(σ)=sign(π)。每一带符号乘积中，M(i,σ(i)) 对应 B_{φ(i),π(φ(i))}，行位置遍历由 φ 保持。再按 σ↔π 逐项重编 Leibniz 和式，得到两个行列式相等。该等式连同互逆的合格输入构造，证明原问题的肯定命题与 wishpool_target_prop 双向蕴含。一个合格输入使任一行列式为零时，另一个表述也得到同一零值见证。\n\n历史范围按出处、输入、指数、结论分别核对。第 1 至第 4 版只问严格正性，第 5 版保留严格正性段并另加非零追问。同一有限 Pascal 矩阵、正阶子式、严格递增的行列与跨组分离用于两问。早期指数域为任意实数 r>0，结论为 D>0，第 5 版追问的指数域为任意实数 r>1，结论为 D≠0。早期全称主张若成立，经限制指数域会推出追问。其反例只需呈现某个 r>0 的 D≤0，否证追问则要求合格 r>1 的 D=0。\n\n早期严格正性的否证可独立在 n=5、k=3、α=(3,4,5)、β=(0,1,2)、r=1/10 验算。索引链为 0≤0<1<2<3<4<5≤5，未取幂的矩阵三行为 (1,3,3)、(1,4,6)、(1,5,10)。按六个 Leibniz 项展开，D=40^(1/10)+18^(1/10)+15^(1/10)−2·30^(1/10)−12^(1/10)。共同分母为 10^6 时，前三个根的严格上界分子依次为 1446126、1335142、1311020，后两个根的严格下界分子为 1405115、1282088。逐项比较分子的十次幂与相应被开方数乘 (10^6)^10，验证前者三个严格大于、后者两个严格小于。代入给 D<−30/10^6<0。此例的 r 在 (0,1)，且 D 为负的非零值。由这两项可直接检验，它只否证早期主张。\n\n双语与同次冻结。README 的英文题名、题面、来源和假设与 admin-current.json 的 content.translations.en 对应，中文题名与题面由同一管理对象的 content.translations.zh 提供。两种语言的有限维数、上下界、α 行、β 列、分别严格递增、跨组严格分离、实指数域及非零结论均相符。核对了保存的 28 条预览，英语题面 13 条、英语假设 2 条、中文题面 13 条。解码的公式与预览的 TeX 注记逐条相同。MathML 在两种语言里均呈现弱边界、严格索引链、r>1、逐项幂和 ≠。中文末尾问号是问句标点。两语标题、VSP 署名、版次日期、定位、线性代数与全正性标签、open-question 登记、价值说明及 CC BY-SA 4.0 许可彼此对应。review-context.json 的 revision=1、sourceRevision=700a77d92512ac80ee7464ab0cfa604e27b63888。两条审稿文件链接同指这一提交。管理对象及发布原件中的文件式 Lean 内容与冻结 Target.lean 的字节相同，SHA-256 为 1a290d36256864cbd1bc4e069787f65d9644e0699d13a5a6b93a75302e674eae。本次裁定针对来源与题面等价性。",
+  "source_digest": "aa7a16929688f22c30608559aacb6710c9153266c155dd19a4b20365512941f7",
+  "target_id": "proposition"
+}
