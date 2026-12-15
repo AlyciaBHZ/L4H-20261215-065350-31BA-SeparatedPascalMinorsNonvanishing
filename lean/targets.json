@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-065350-31BA-SeparatedPascalMinorsNonvanishing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1a290d36256864cbd1bc4e069787f65d9644e0699d13a5a6b93a75302e674eae",
+      "source": {
+        "revision": "700a77d92512ac80ee7464ab0cfa604e27b63888",
+        "path": "README.md",
+        "sha256": "aa7a16929688f22c30608559aacb6710c9153266c155dd19a4b20365512941f7",
+        "authors": [
+          "VSP"
+        ],
+        "locator": "MathOverflow 515594, revision 5, the follow-up immediately after the displayed order of the row and column indices.",
+        "prior_credit": "VSP posed this follow-up in revision 5 on 30 September 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be any nonnegative integer and let $A=(\\binom{i}{j})_{0\\le i,j\\le n}$ be the $(n+1)\\times(n+1)$ lower triangular Pascal matrix, with $\\binom{i}{j}=0$ for $j>i$. Choose any positive integer $k$ and integer row indices $\\alpha_1,\\ldots,\\alpha_k$ and column indices $\\beta_1,\\ldots,\\beta_k$ satisfying\n$$0\\le\\beta_1<\\cdots<\\beta_k<\\alpha_1<\\cdots<\\alpha_k\\le n.$$\nFor every real $r>1$, is the determinant of this $k\\times k$ minor of the entrywise power $A^{\\circ r}$ nonzero? Equivalently, does\n$$\\det\\bigl[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\bigr]_{i,j=1}^{k}\\ne 0$$\nhold for every such choice?",
+          "title": "Nonvanishing of separated Pascal minors under real Hadamard powers greater than one",
+          "value": "The proposition fixes the full nonvanishing question for real exponents greater than one and arbitrary separated row and column index sets."
+        },
+        "zh": {
+          "statement": "对任意非负整数 $n$，令 $A=(\\binom{i}{j})_{0\\le i,j\\le n}$ 为 $(n+1)\\times(n+1)$ 的下三角 Pascal 矩阵，其中 $j>i$ 时 $\\binom{i}{j}=0$。任取正整数 $k$，以及满足下列条件的整数行索引 $\\alpha_1,\\ldots,\\alpha_k$ 和列索引 $\\beta_1,\\ldots,\\beta_k$。\n$$0\\le\\beta_1<\\cdots<\\beta_k<\\alpha_1<\\cdots<\\alpha_k\\le n.$$\n对每个实数 $r>1$，逐项幂 $A^{\\circ r}$ 中这个 $k\\times k$ 子矩阵的行列式是否非零？也就是问，是否对上述任意选择都有\n$$\\det\\bigl[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\bigr]_{i,j=1}^{k}\\ne 0\\,?$$",
+          "title": "Pascal 矩阵在实指数大于 1 的 Hadamard 幂下分离子式的非零性",
+          "value": "形式化明确了实指数大于一、行列索引严格分离时，对任意阶子式的非零性问题。"
+        }
+      }
+    }
+  }
 }
