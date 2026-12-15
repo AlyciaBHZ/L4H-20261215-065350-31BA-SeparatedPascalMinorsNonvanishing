@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1a290d36256864cbd1bc4e069787f65d9644e0699d13a5a6b93a75302e674eae",
-      "source": {
-        "revision": "700a77d92512ac80ee7464ab0cfa604e27b63888",
-        "path": "README.md",
-        "sha256": "aa7a16929688f22c30608559aacb6710c9153266c155dd19a4b20365512941f7",
-        "authors": [
-          "VSP"
-        ],
-        "locator": "MathOverflow 515594, revision 5, the follow-up immediately after the displayed order of the row and column indices.",
-        "prior_credit": "VSP posed this follow-up in revision 5 on 30 September 2026."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be any nonnegative integer and let $A=(\\binom{i}{j})_{0\\le i,j\\le n}$ be the $(n+1)\\times(n+1)$ lower triangular Pascal matrix, with $\\binom{i}{j}=0$ for $j>i$. Choose any positive integer $k$ and integer row indices $\\alpha_1,\\ldots,\\alpha_k$ and column indices $\\beta_1,\\ldots,\\beta_k$ satisfying\n$$0\\le\\beta_1<\\cdots<\\beta_k<\\alpha_1<\\cdots<\\alpha_k\\le n.$$\nFor every real $r>1$, is the determinant of this $k\\times k$ minor of the entrywise power $A^{\\circ r}$ nonzero? Equivalently, does\n$$\\det\\bigl[\\binom{\\alpha_i}{\\beta_j}^{\\,r}\\bigr]_{i,j=1}^{k}\\ne 0$$\nhold for every such choice?",
@@ -35,7 +23,43 @@
           "title": "Pascal 矩阵在实指数大于 1 的 Hadamard 幂下分离子式的非零性",
           "value": "形式化明确了实指数大于一、行列索引严格分离时，对任意阶子式的非零性问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "0 与 n 是闭边界，βₖ<α₁ 是严格边界，允许相差一。r=1 排除。k=0 排除。n+1<2k 时无合格元组。k=1 时组内顺序条件自动满足。",
+        "correspondence": {
+          "conclusion": "对每组满足条件的数据，det[(binom(αᵢ,βⱼ))^r]≠0。其否定给出同域中的零行列式见证。",
+          "correspondence": "位置双射 φ(i)=i.val+1 的逆是取 Fin k 中值为 t−1 的位置。该映射及其逆保序并逐项互逆。两边的矩阵元在行列同时重编号下相等。置换通过 φ 与其逆共轭，逆序对和符号保持，行乘积和置换求和分别一一对应。",
+          "definitions": "母矩阵 A 的行列索引为 0,…,n，Aᵤᵥ=binom(u,v)，上三角 v>u 时为零。逐项取实幂后，选取严格递增的 k 个行号和 k 个列号形成方形子矩阵。Lean 用 Nat.choose 的实数像和 Matrix.of 直接给出每项。",
+          "hypotheses": "n 为任意非负整数，k 为正整数，0≤β₁<⋯<βₖ<α₁<⋯<αₖ≤n，且 r 为大于 1 的实数。Lean 的自然数值、两个严格递增条件、两条逐项上界与全对严格分离合起来等价于该链。",
+          "reviewer": "site-review-IkUT1IVp6YsEyIuy-VQBIkaA5PI01SyfgAGw9MShQFk",
+          "scope": "登记范围为第 5 版新增的 r>1 非零追问。早期问题沿用同一 Pascal 矩阵与正阶分离索引，却要求对每个实数 r>0 有 D>0。冻结英文题面、管理对象中文题面和两语公式预览都落实本次追问的限制。",
+          "source_statement": "VSP，MathOverflow 515594，“Total positivity of Hadamard powers of binomial matrix”，2026 年 9 月 30 日第 5 版。索引段后、结尾求助前新增 “Also, is this det nonzero for real $r>1$ ?”。原版固定定位为 https://mathoverflow.net/revisions/C4E2541E-69E8-4F2D-8137-0EEF65D96CA9/view-source"
+        },
+        "dependencies": "Mathlib 的自然数二项式系数、实数强制转换、实指数幂、有限矩阵与行列式。等价性论证使用传递序、保序双射与 Leibniz 公式。原帖关于 A 全非负的背景事实不是冻结目标的额外假设。",
+        "domains": "任意有限 n∈ℕ，正整数 k，两组长度为 k、值在 0,…,n 的整数索引，以及 r∈(1,∞)。原文的位置集 {1,…,k} 与 Lean 的 Fin k 保序等势。",
+        "evidence": {
+          "audit_sha256": "a31445aa82412f32b19658eec5cf95b2938cfd93d82915be640d12bc1dd551b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c04ae672a26e859f5583e491428e12bdfd2cd98de7011126acf7088c854b711"
+        },
+        "nonvacuity": "每个 k≥1、n≥2k−1 与 r>1 均可用 β_t=t−1、α_t=k+t−1。取 n=k=1、r=3/2 得到行列式 1。",
+        "preparer": "site-publication-700a77d92512ac80ee7464ab0cfa604e27b63888",
+        "reviewer": "site-review-IkUT1IVp6YsEyIuy-VQBIkaA5PI01SyfgAGw9MShQFk",
+        "source_sha256": "aa7a16929688f22c30608559aacb6710c9153266c155dd19a4b20365512941f7",
+        "target_digest": "1a290d36256864cbd1bc4e069787f65d9644e0699d13a5a6b93a75302e674eae"
+      },
+      "source": {
+        "authors": [
+          "VSP"
+        ],
+        "locator": "MathOverflow 515594, revision 5, the follow-up immediately after the displayed order of the row and column indices.",
+        "path": "README.md",
+        "prior_credit": "VSP posed this follow-up in revision 5 on 30 September 2026.",
+        "revision": "700a77d92512ac80ee7464ab0cfa604e27b63888",
+        "sha256": "aa7a16929688f22c30608559aacb6710c9153266c155dd19a4b20365512941f7"
+      },
+      "state": "ready",
+      "target_digest": "1a290d36256864cbd1bc4e069787f65d9644e0699d13a5a6b93a75302e674eae"
     }
   }
 }
