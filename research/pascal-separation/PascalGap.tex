@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{A quadratic separation bound for real powers of Pascal minors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+We consider the follow-up by VSP to MathOverflow 515594, revision 5
+(30 September 2026, CC BY-SA 4.0).
+\begin{theorem}
+For any real $r\ge1$ and positive order $k$, take strictly increasing
+lists of nonnegative integers $\alpha_i,\beta_j$ with
+$\alpha_1-\beta_k\ge2000k^2$. Then
+$\det[\binom{\alpha_i}{\beta_j}^{\,r}]_{i,j=1}^k>0$.
+\end{theorem}
+This gives a sufficient gap. The question asks for every positive gap.
+
+\section{Translation of interpolating polynomials}
+Write $H_i=\sum_{q=1}^i1/q$, $H_0=0$, $P(z)=\prod_{i=0}^{k-1}(z-i)$,
+$\lambda_j=H_{k-1-j}-H_j$. All matrix indices below run from $0$ to $k-1$.
+Use the Euclidean operator norm. Define
+\[
+ D_j(t)=\frac{P(j-t)}{P'(j)},\qquad A(t)_{ji}=\frac{D_j(t)}{j-i-t},
+ \qquad B(t)=\operatorname{diag}(e^{-\lambda_j t})A(t).
+\]
+Removable values are filled by continuity, so $A(0)=I$.
+
+For complex $t$ with real part nearest to the integer $m$, and
+$|t-m|\le\sqrt{13}/6$, the matrix of entries $1/(j-i-t)$ off
+the diagonal $j-i=m$, and zero there, has norm at most 8.
+Indeed the finite matrix is a compression between possibly shifted
+index intervals of convolution on $\ell^2(\mathbb Z)$. The kernel
+$1/q$ off zero has norm at most $\pi$ by Parseval, since it consists
+of the nonconstant Fourier coefficients of the sawtooth
+$i(\pi-\theta)$ on $(0,2\pi)$. The difference kernel has absolute
+sum at most $2|t-m|\pi^2/3$, using
+$|q-(t-m)|\ge |q|/2$ for $q\ne0$ from the real part.
+The sum of the two bounds is less than 8.
+
+For $t$ at distance at most $1/3$ from $[0,1]$, take $m=0$ or $1$.
+We have $|t|\le4/3$ and
+\[
+ e^{-\lambda_jt}D_j(t)=-t
+ \prod_{q=1}^j(1-t/q)e^{t/q}
+ \prod_{q=1}^{k-1-j}(1+t/q)e^{-t/q}.
+\]
+The inequality $|(1+w)e^{-w}|\le e^{|w|^2/2}$ follows by squaring
+and using $1+u\le e^u$. Thus the product without $-t$ has modulus
+at most $\exp(16\pi^2/54)<20$. The nearest diagonal entries
+have modulus at most $20(4/3)e^{4/3}$, by cancelling $-t$ or
+$1-t$ and retaining the latter exponential if necessary.
+The off-diagonal estimate therefore gives
+\[
+ \|B(t)\|\le 8(4/3)20+20(4/3)e^{4/3}<320.
+ \tag{1}
+\]
+
+For a second bound let $l\ge1$ be integral and $0\le t\le l$ real.
+For $1\le j<k$ we claim
+\[
+ |D_j(t)|\le l\,8^l(k/j)^t,\qquad
+ |A(t)_{j,j-m}|\le 8^l(k/j)^t
+ \tag{2}
+\]
+when the indicated column exists, with $m$ nearest to $t$.
+In the product for $D_j$ without the compensating exponentials,
+factors $|1-t/q|$ with $q\le l$ have product at most
+$\prod_{q=1}^{\lfloor l/2\rfloor}(l/q-1)
+=\binom{l-1}{\lfloor l/2\rfloor}\le 2^{l-1}$.
+This bound applies also after omitting any of those factors.
+The positive factors with $q\le l$ have product at most
+$\binom{2l}l\le4^l$. For $q>l$ use $e^{-t/q}$ and $e^{t/q}$.
+After cancellation the residual factor is at most
+$\exp(t\max(0,H_{k-1-j}-H_j))\le(k/j)^t$.
+The leading $t$ is at most $l$. In the nearest diagonal it cancels
+for $m=0$, and otherwise cancellation at $q=m$ leaves $t/m\le2$.
+This proves (2), also at exact integer shifts.
+
+\section{Perturbation of the Wronskian}
+Fix $x\ge2000k^2$ and put $z=(y/x)^r$. Up to positive row
+factors the functions $\prod_{h<j}(y-h)^r$ become
+\[
+ z^j F_j(z^{-1/r}),\qquad
+ F_j(w)=\prod_{h=0}^{j-1}(1-hw/x)^r .
+\]
+The Wronskian sign at $y=x$ is preserved by this increasing change of
+variables and by using the Euler derivatives $(z\,d/dz)^i$ at $z=1$,
+since the change of derivative columns is triangular with positive
+diagonal. Put $a_j=e^{\lambda_j/r}$ and expand
+\[
+ F_j(w)/F_j(a_j)=\sum_{n\ge0} b_{jn}(w-a_j)^n.
+\]
+For $j=0,1$ all nonconstant coefficients are zero.
+For $j\ge1$, $a_j\le(k/j)^{1/r}$ and $ha_j\le k$ when $0\le h<j$.
+All these expansions converge absolutely near $w=1$ and can be
+differentiated there. For $n\ge1$,
+\[
+ |b_{jn}|\le \frac{(rj)(rj+1)\cdots(rj+n-1)}{n!}
+             \left(\frac{j}{x-k}\right)^n
+ \le\frac1{n!}\left(\frac{rj^2+nj}{x-k}\right)^n.
+ \tag{3}
+\]
+Indeed the absolute binomial series of each factor is bounded
+coefficientwise by $(1-jw/(x-k))^{-r}$ in the displacement variable.
+
+Right multiply the matrix of Euler derivatives of the normalized
+functions by the inverse of the Vandermonde matrix $(j^i)_{j,i}$,
+whose determinant is positive. A row for $z^{j-t}$ now consists of
+the Lagrange polynomials evaluated at $j-t$. Conjugating by the
+diagonal matrix of $P'(j)$, with its inverse on the left, gives
+the entries of $A(t)$. Consequently the resulting matrix is
+$I+\sum_{n\ge1}E_n$, with
+\[
+ E_n=\sum_{l=0}^n(-1)^{n-l}\binom nl
+       \operatorname{diag}(b_{jn}a_j^{n-l})A(l/r).
+\]
+All expansions obtained by splitting powers of the displacement here
+are justified by absolute convergence, since $(a_j+1)h<x-ha_j$
+for every positive $h<j$.
+
+For $1\le n\le r$ this equals
+$\operatorname{diag}(b_{jn}a_j^n)\Delta_{1/r}^n B(0)$.
+Cauchy's formula on circles of radius $1/3$ around $[0,1]$ and (1)
+bound the $n$th derivative there by $320\cdot3^n n!$.
+Integrating the derivative over the $n$-fold difference box gives
+another factor $r^{-n}$. Using (3) and $j^2a_j\le k^2$ yields
+\[
+ \|E_n\|\le320(6k^2/(x-k))^n.
+\]
+For $n>r$ use $n!\ge(n/e)^n$ in (3), giving
+$|b_{jn}|\le(2ej^2/(x-k))^n$. In the summand for $l\ge1$,
+the factor $(k/j)^{l/r}$ in (2) combines with $a_j^{n-l}$ to give
+at most $(k/j)^{n/r}\le(k/j)^n$. The nearest diagonal has at most
+one entry per row and column, and the remaining kernel has norm at
+most 8 before multiplication by its row factors. Thus (2) and the
+binomial sum, including $A(0)=I$, give
+\[
+ \|E_n\|\le (8n+1)(32e k^2/(x-k))^n.
+\]
+Since $x-k\ge1999k^2$, the first series is bounded by
+$320\sum_{n\ge1}(6/1999)^n=1920/1993<0.964$. For the second
+put $q=32e/1999$. Using $e<2.719$ gives
+$\sum_{n\ge2}(8n+1)q^n=q^2(17-9q)/(1-q)^2<0.035$.
+The matrix has positive determinant by continuity on the line
+segment from $I$, all of whose points are invertible.
+
+\section{Passage to separated minors}
+All prefix Wronskians are positive on this same interval, since their
+required gaps are smaller. A linear combination of the first $k$
+functions with $k$ distinct zeros would contradict Rolle's theorem
+iterated after division by the first function and differentiation.
+At each step the new prefix Wronskian of length $i-1$ is the previous
+one of length $i$ divided by the first function to power $i$, by
+Leibniz's rule. A constant after division is immediate. Thus the
+evaluation determinant is nonzero on ordered distinct points. Its
+sign is positive by coalescing the points and Taylor expansion.
+
+For columns $b,\ldots,b+s-1$ and row $b+y$, the identity
+$\binom{b+y}{b+j}=(b+y)!\prod_{h<j}(y-h)/(y!(b+j)!)$
+reduces the minor by positive scalings to this determinant. In the
+rectangle with rows $\alpha_1,\ldots,\alpha_k$ and all columns
+from zero to $\beta_k$, each row index minus $b$ is at least
+$2000k^2$. Therefore every contiguous minor of order at most $k$
+is positive. Lemma 2.4 of Fallat, Johnson and Sokal,
+arXiv:1612.02210v1, now gives the theorem.
+\end{document}
