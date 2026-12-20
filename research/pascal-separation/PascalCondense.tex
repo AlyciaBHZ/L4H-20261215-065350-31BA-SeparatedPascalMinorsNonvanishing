@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Condensing the polynomial certificates for separated Pascal minors}
+\author{Research draft}
+\date{}
+\begin{document}
+\maketitle
+
+Consider the follow-up by VSP to MathOverflow 515594, revision 5
+(30 September 2026, CC BY-SA 4.0). For strictly increasing lists of
+nonnegative row indices $\alpha_i$ and column indices $\beta_j$ with
+$\beta_k<\alpha_1$, it asks whether
+$\det[\binom{\alpha_i}{\beta_j}^{\,r}]\ne0$ for every real $r>1$.
+The source revision identifier is
+\texttt{C4E2541E-69E8-4F2D-8137-0EEF65D96CA9}.
+This note develops the Wronskian method of Lean4Human
+topic 31BA, issue 2, comment 7880604204. Let $r=1+v$, $v\ge0$, and
+$f_j(x)=\prod_{h=0}^{j-1}(x-h)^r$. Use derivatives without factorial
+divisors. For $x\ge k$, put
+\[
+ W_k(x)=\det(f_j^{(i)}(x))_{0\le j,i<k},\quad
+ F_k(x)=\prod_{j=0}^{k-2}(x-j)^{(k-1-j)(v-j)},\quad
+ P_k=W_k/F_k.
+\]
+The empty determinants and products are one.
+
+\section{Degree control}
+Dividing each row by its function value gives derivative ratios
+polynomial in $v$ of degree at most the derivative order. In column $i$
+each ratio is homogeneous of degree $-i$ in the factors $x-j$ viewed
+as separate variables. For any fixed $j$ the last $m=k-1-j$ rows
+have the common multiplier $(x-j)^r$ before row normalization.
+After normalization, multiplication on these rows acts on the right
+by the triangular matrix with entry
+$\binom{i}{b}(r)_{{i-b}}(x-j)^{b-i}$ in row $b$, column $i\ge b$,
+where $(r)_t$ is a falling factorial. Every order-$m$ minor has
+pole order at most the difference between the sums of the largest
+and smallest $m$ indices, namely $m(k-m)$. Expansion along these rows
+and Cauchy--Binet give the same bound for the full determinant.
+Multiplication by $\prod_j(x-j)^{m(k-m)}$ therefore clears all poles,
+producing exactly $P_k$. It has integral coefficients, degree at most
+$\binom k2$ in $v$, and degree at most
+$\sum_{m=1}^{k-1}m(k-m)-\binom k2=\binom k3$ in $x$.
+
+\section{Condensation}
+Put $D_k(x)=\prod_{j=0}^{k-1}(x-j)$ and
+$Q_k(x)=\sum_{j=0}^{k-1}(k+v-2j)D_k(x)/(x-j)$. For $k\ge1$,
+\begin{align*}
+ P_{k+1}(x)P_{k-1}(x-1)
+  ={}& Q_k(x)P_k(x)P_k(x-1)\\
+    &+D_k(x)\big(P_k(x)P'_k(x-1)-P'_k(x)P_k(x-1)\big).
+\end{align*}
+To see this, apply the Desnanot--Jacobi identity to $W_{k+1}$
+using the first and last rows and last two columns. The shifted row
+list $f_1,\ldots,f_k$ is $x^r$ times the original list evaluated at
+$x-1$. A common multiplier on all $k$ functions contributes its
+$k$th power by triangularity of the Leibniz rule. The determinant
+with the next-to-last derivative column removed is a derivative,
+since differentiating earlier columns gives repeated columns.
+Writing $Z=x^{kr}W_k(x-1)$, the identity is
+\[
+ W_{k+1}(x)x^{(k-1)r}W_{k-1}(x-1)=W_k(x)Z'(x)-W_k'(x)Z(x).
+\]
+For the normalized expression the prefactor is
+$x^r F_k(x)F_k(x-1)/(F_{k+1}(x)F_{k-1}(x-1))=D_k(x)$.
+The logarithmic derivative of $x^{kr}F_k(x-1)/F_k(x)$ is $Q_k/D_k$.
+This gives the claimed recurrence.
+
+\section{Exact verification}
+In \texttt{PascalCondense.py}, store $P_k(k+u)$ by replacing $u$ with
+$v^b$ for $b=L(L-1)+1$ and requested maximum order $L$. Thus the
+coefficient of $u^iv^j$ occupies position $ib+j$. The bound on $v$
+prevents collisions, including in the products of the recurrence.
+Shifting by one in $u$ uses the binomial theorem. The two stored
+polynomials at step $k$ are $P_k(k+u)$ and $P_{k-1}(k-1+u)$.
+At $x=k+1+u$ the recurrence therefore requires the first polynomial
+both shifted and unshifted, and the second one shifted once.
+The program checks zero remainder and the multiplication identity
+after every division. In particular the known polynomial quotient
+is recovered uniquely in the univariate integral domain.
+
+Write $P_k(k+u)=\sum_i u^i A_i(v)$. After unpacking,
+\texttt{PascalPositive.py} seeks for each $i$ an integer $e_i$ from
+0 through 200 such that $(1+v)^{e_i}A_i(v)$ has nonnegative
+coefficients. This test is univariate, with no degree limit from the
+packing. Each successful test gives $A_i(v)\ge0$ for $v\ge0$.
+The program also checks $A_0(0)>0$, hence $A_0(v)>0$ on this range.
+Together these imply $W_k(x)>0$ for $x\ge k$, $r\ge1$.
+
+For each order $s$ with all prefixes verified, every initial
+Wronskian is positive on $[s,\infty)$. The functions
+$g_j=(f_j/f_0)'$ for $1\le j<s$ inherit this property since
+$W(g_1,\ldots,g_j)=W(f_0,\ldots,f_j)/f_0^{j+1}$.
+Division by $f_0$ and Rolle's theorem therefore inductively exclude
+a nontrivial combination vanishing at $s$ increasing points.
+The sign is constant on the connected domain of these points.
+Taylor expansion as they coalesce gives the positive sign from the
+Wronskian times the Vandermonde divided by $\prod_{i=0}^{s-1}i!$.
+
+Take the finite rectangle with every integer row from $\alpha_1$
+to $\alpha_k$ and columns $0,\ldots,\beta_k$.
+For any $s$ consecutive columns beginning at
+$b$, the arguments $x_i=\alpha_i-b$ satisfy
+$x_i\ge\beta_k+1-b\ge s$. The identity
+$\binom{\alpha_i}{b+j}^{r}
+=\binom{\alpha_i}{b}^{r}(b!/(b+j)!)^{r}f_j(x_i)$
+gives strict positivity of all such minors by positive scalings.
+Fallat, Johnson and Sokal, arXiv:1612.02210v1, Lemma 2.4 now gives
+strict positivity for arbitrary separated columns in every
+verified order.
+\section{The small integer gaps}
+For order $n$ and a contiguous square whose first row index exceeds
+its last column index by $g\ge1$, put $k=n+g-1$ and $z=k+1/2$.
+By positive row and column scalings the sign is the sign of
+\[
+ D(r)=\det[c_{i-j}^{\,r}]_{0\le i,j<n},
+ \qquad c_t=\frac{k! z^t}{(k+t)!}.
+\]
+Indeed remove the row factorials, multiply back the column factorials,
+and distribute the factor $(k! z^{i-j})^r$ over the rows and columns.
+Here $c_0=1$ and every other $c_t$ is positive and at most
+$(2k+1)/(2k+2)$ by the ratios of consecutive entries.
+When $(n-1)((2k+1)/(2k+2))^a<1$, every $r\ge a$ has strict
+diagonal dominance. The sign is positive since scaling the
+off-diagonal entries continuously down to zero preserves this property.
+
+On each interval $[a,5a/4]$ starting at $a=1$, put
+$F(u)=D(a(1+u/4))$ for $0\le u\le1$.
+For complex exponents use the ordinary real logarithm of $c_t$.
+The function is entire. On every circle of radius four centered at
+a real $u\in[0,1]$ the real part of the exponent is nonnegative.
+Every matrix entry therefore has modulus at most one, and the
+Leibniz formula gives $|F|\le n!$.
+By Cauchy's estimate $|F^{(m)}(u)|/m!\le n!/4^m$.
+The real interpolation remainder at the $m$ nodes
+$i/(m-1)$ for $0\le i<m$ is bounded by this same quantity,
+since each distance to a node is at most one.
+
+The script \texttt{PascalInterpolation.py} computes ball enclosures
+of the node values and the coefficients of the interpolant $f$
+using Arb via python-flint. It verifies strict positivity of all
+$m$ coefficients, including the leading one, of
+\[
+ (1+t)^{m-1}\big(f(t/(1+t))-n!/4^m\big).
+\]
+This certifies $F>0$ on the whole closed interval. The leading
+coefficient gives the endpoint $u=1$. Each ensuing interval begins
+at the preceding right endpoint. A successful run ends upon reaching
+the diagonal dominance bound.
+
+To combine an interval result with the Wronskian test, take the
+rectangle of all integer rows from the least to the greatest chosen
+row and columns from zero to the largest chosen column. All its
+contiguous squares are separated. At order $n$, a Wronskian
+certificate starting at $x=n+h$ covers all gaps $g\ge h+1$.
+The interpolation test can handle each of the remaining $h$ gaps
+independently of the initial column. Once all these contiguous
+minors through order $n$ are positive, Lemma 2.4 cited above
+applies to this rectangle.
+
+For $n=14$ and $g=1$ we ran
+\texttt{python3 -B PascalInterpolation.py 14 1 144}
+with python-flint 0.6.0 and assertions enabled. All 20 intervals
+passed the tests at precision 1984 bits. The program certified
+diagonal dominance from $(5/4)^{20}$ onwards.
+
+The exact coefficient computation through order $14$ used $b=183$.
+For orders $2$ through $13$ the unshifted polynomials had positive
+constant term and no negative coefficients. For order $14$, the
+unshifted polynomial had $127$ negative coefficients. Replacing $u$
+by $1+u$ left no negative coefficient and the constant term was
+positive. The sign checks can be reproduced using
+\texttt{python3 -B PascalShift.py 14 1}.
+
+Thus $W_{14}(x)>0$ for $x\ge15$ and $r\ge1$, which covers the
+contiguous squares of order $14$ with $g\ge2$. The separate
+interpolation calculation covers $g=1$. By the rectangle argument,
+every strictly separated Pascal minor with integer indices of order
+at most $14$ is positive for every real $r\ge1$.
+\end{document}
